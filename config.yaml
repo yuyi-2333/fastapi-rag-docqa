@@ -1,0 +1,34 @@
+# =================== 基础路径 ===================
+data_dir: "data"
+vectorstore_dir: "chroma_db"
+models_cache_dir: "models_cache"
+
+# =================== 向量库后端 ===================
+# chroma | faiss | auto
+# chroma:  持久化好，支持 metadata 过滤，推荐
+# faiss:   纯内存，Windows 上更稳（零编译依赖），也支持持久化
+# auto:    先试 chroma，不行就 faiss
+vectorstore_backend: "auto"
+
+# =================== Embedding ===================
+embedding_model: "BAAI/bge-small-zh-v1.5"   # 中文小模型，~100MB
+
+# =================== 文档切分 ===================
+chunk_size: 512
+chunk_overlap: 64
+# 切分策略：recursive（朴素）| code_aware（代码块感知，默认）
+# code_aware 保证 fenced code block 不被拦腰切断，详见 src/chunker_code_aware.py
+chunker_strategy: "code_aware"
+
+# =================== 检索 ===================
+top_k: 5
+hybrid_weight_vector: 0.6
+hybrid_weight_bm25: 0.4
+
+# =================== 向量库 ===================
+collection_name: "rag_docs"
+
+# =================== LLM（可选） ===================
+llm_provider: "ollama"       # none | ollama | deepseek
+ollama_model: "qwen3-8b"
+ollama_base_url: "http://127.0.0.1:11434"

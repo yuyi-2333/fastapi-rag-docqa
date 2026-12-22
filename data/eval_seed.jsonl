@@ -1,0 +1,20 @@
+{"qid": "q01", "question": "RAG 是什么技术？", "relevant_keywords": ["检索增强生成", "Retrieval-Augmented Generation"], "reference_answer": "RAG 是检索增强生成，先把知识库中最相关的文档片段检索出来，再连同问题一起交给大模型生成回答。", "difficulty": "easy"}
+{"qid": "q02", "question": "RAG 的主要优势有哪些？", "relevant_keywords": ["降低幻觉", "知识可更新", "可追溯"], "reference_answer": "降低幻觉、知识可更新、答案可追溯、成本可控。", "difficulty": "easy"}
+{"qid": "q03", "question": "RAG 是怎么降低模型幻觉的？", "relevant_keywords": ["降低幻觉", "Hallucination"], "reference_answer": "模型不再凭空编造，而是基于检索到的真实文档片段作答。", "difficulty": "easy"}
+{"qid": "q04", "question": "文档预处理阶段包含哪几个步骤？", "relevant_keywords": ["文档加载", "文本切分", "向量化"], "reference_answer": "文档加载、文本切分、向量化、存入向量库。", "difficulty": "medium"}
+{"qid": "q05", "question": "检索回来的片段是怎么变成模型输入的？", "relevant_keywords": ["上下文构建", "context", "prompt"], "reference_answer": "把检索到的 chunk 拼接成 prompt 的 context 部分，再和问题一起送入大模型。", "difficulty": "medium"}
+{"qid": "q06", "question": "chunk_size 一般取什么范围？", "relevant_keywords": ["256", "1024"], "reference_answer": "常见 chunk_size 取 256 到 1024 tokens。", "difficulty": "easy"}
+{"qid": "q07", "question": "实验里哪个 chunk_size 的 Hit Rate@5 最高？", "relevant_keywords": ["0.78"], "reference_answer": "chunk_size=512、overlap=64 时 Hit Rate@5 最高，为 0.78。", "difficulty": "medium"}
+{"qid": "q08", "question": "chunk_size 设成 256 时命中率是多少？", "relevant_keywords": ["0.62"], "reference_answer": "chunk_size=256 时 Hit Rate@5 为 0.62。", "difficulty": "medium"}
+{"qid": "q09", "question": "纯向量检索有什么缺点？", "relevant_keywords": ["对精确关键词不敏感"], "reference_answer": "纯向量检索理解语义但对精确关键词不敏感。", "difficulty": "medium"}
+{"qid": "q10", "question": "BM25 关键词检索的短板是什么？", "relevant_keywords": ["不理解同义词", "TF-IDF", "精确匹配关键词"], "reference_answer": "BM25 能精确匹配关键词，但不理解同义词和上下文。", "difficulty": "medium"}
+{"qid": "q11", "question": "混合检索是怎么把两路结果合并的？", "relevant_keywords": ["加权融合", "BM25"], "reference_answer": "把向量检索和 BM25 检索的结果按权重加权融合。", "difficulty": "medium"}
+{"qid": "q12", "question": "Reranker 重排序的作用是什么？", "relevant_keywords": ["CrossEncoder", "二次排序"], "reference_answer": "用 CrossEncoder 对检索结果做二次排序，提升精度。", "difficulty": "medium"}
+{"qid": "q13", "question": "Query 改写是为了解决什么问题？", "relevant_keywords": ["LLM 改写", "改写问题", "提升检索命中率"], "reference_answer": "把口语化问题改写为更适合检索的版本，提升命中率。", "difficulty": "medium"}
+{"qid": "q14", "question": "bge-small-zh-v1.5 这个模型有多大？", "relevant_keywords": ["100MB"], "reference_answer": "约 100MB，768 维，适合 CPU 运行。", "difficulty": "easy"}
+{"qid": "q15", "question": "bge-large-zh 的向量维度是多少？", "relevant_keywords": ["1024"], "reference_answer": "bge-large-zh 输出 1024 维向量。", "difficulty": "hard"}
+{"qid": "q16", "question": "ChromaDB 适合什么场景？", "relevant_keywords": ["持久化", "中小型应用"], "reference_answer": "轻量级持久化向量库，适合开发和中小型应用。", "difficulty": "easy"}
+{"qid": "q17", "question": "FAISS 有什么特点？", "relevant_keywords": ["纯内存", "大规模"], "reference_answer": "FAISS 是纯内存向量检索库，支持大规模数据但需自行处理持久化。", "difficulty": "medium"}
+{"qid": "q18", "question": "Milvus 适合什么规模的部署？", "relevant_keywords": ["分布式"], "reference_answer": "Milvus 是分布式向量数据库，适合生产级大规模部署。", "difficulty": "easy"}
+{"qid": "q19", "question": "小规模生产环境推荐什么硬件？", "relevant_keywords": ["4~8 核", "16GB"], "reference_answer": "4~8 核 CPU + 16GB 内存，搭配 ChromaDB 或 FAISS。", "difficulty": "hard"}
+{"qid": "q20", "question": "大规模生产环境怎么部署 RAG？", "relevant_keywords": ["GPU 加速", "Milvus 分布式"], "reference_answer": "用 GPU 加速 Embedding，并采用 Milvus 分布式部署。", "difficulty": "hard"}

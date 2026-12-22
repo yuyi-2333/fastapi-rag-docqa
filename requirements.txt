@@ -1,0 +1,33 @@
+# =================== LangChain 生态（用范围约束，让 pip 自动解依赖） ===================
+langchain>=0.3
+langchain-core>=0.3
+langchain-community>=0.3
+langchain-text-splitters>=0.3
+langchain-chroma>=0.2
+
+# =================== 向量库 ===================
+chromadb>=0.5
+
+# =================== 文档加载 ===================
+pypdf>=5.0
+python-docx>=1.1
+markdown>=3.7
+docx2txt>=0.8
+
+# =================== Embedding ===================
+sentence-transformers>=3.0
+transformers>=4.44,<5           # transformers 5.x + sentence-transformers 6.x 有 AutoProcessor 兼容问题
+langchain-huggingface>=0.1
+
+# =================== 检索增强 ===================
+rank-bm25>=0.2
+jieba>=0.42
+torch>=2.0                      # reranker 依赖；CPU 版安装: pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# =================== Web UI ===================
+streamlit>=1.40
+
+# =================== 其他 ===================
+PyYAML>=6.0
+python-dotenv>=1.0
+tqdm>=4.66

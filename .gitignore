@@ -1,0 +1,24 @@
+# 本地数据与产物（不入库）
+chroma_db/
+models_cache/
+data_fastapi_zh/
+eval_results/
+
+# 用户自有文档只进 data/ 目录，一律不入库（隐私）
+data/*.pdf
+data/*.doc
+data/*.docx
+data/*.pptx
+data/*.xlsx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 环境与 IDE
+.env
+.idea/
+.vscode/
+.trae/
