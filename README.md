@@ -96,7 +96,20 @@ ollama pull qwen3:8b
 | recursive（朴素） | 1037 | 59 | **5.69%** |
 | code_aware（本方案） | 1075 | 0 | **0.00%** |
 
-<!-- EVAL_TABLE_PLACEHOLDER -->
+**检索效果**（复现：`python -m scripts.evaluate --eval-file data/eval_seed_fastapi.jsonl`，完整报告见 [docs/eval-report.md](docs/eval-report.md)）：
+
+| 检索模式 | Hit@5 | MRR@5 | Precision@5 | p50 (ms) | p95 (ms) |
+| --- | --- | --- | --- | --- | --- |
+| vector | 0.9583 | 0.8125 | 0.5667 | 25.9 | 30.3 |
+| bm25 | 0.9167 | 0.7687 | 0.5583 | 1.3 | 1.8 |
+| hybrid | 0.9583 | 0.8625 | 0.6500 | 44.3 | 51.3 |
+| hybrid_rerank | 0.9583 | 0.8750 | **0.7250** | 3520.6 | 5675.2 |
+
+从数据读出的三个结论：
+
+1. **混合检索的价值在排序质量而非召回率**：Hit@5 与纯向量持平（0.9583），但 Precision@5 从 0.5667 提升到 0.6500（+14.7%）——进 Top-5 的噪声更少
+2. **精排大幅改善信噪比，代价是延迟**：Precision@5 达 0.7250（较纯向量 +27.9%），但 CPU 上 p50 从 44ms 涨到 3.5s，必须按 SLA 决定是否开启
+3. **BM25 快到可以忽略不计**（p50 1.3ms），作为兜底召回通道几乎零成本
 
 ## 设计权衡
 
